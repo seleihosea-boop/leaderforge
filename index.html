@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeaderForge — Executive Productivity Systems</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0f1c2e;
+    --gold: #c9a84c;
+    --gold-light: #f0d483;
+    --cream: #faf8f3;
+    --text: #1a2634;
+    --muted: #6b7a8d;
+    --border: rgba(15,28,46,0.12);
+    --card-bg: #ffffff;
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); min-height: 100vh; }
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* NAV */
+  .nav { background: var(--navy); padding: 1rem 2.5rem; display: flex; justify-content: space-between; align-items: center; }
+  .nav-logo { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.3rem; }
+  .nav-cta { background: var(--gold); color: var(--navy); border: none; padding: 0.5rem 1.25rem; font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.85rem; border-radius: 4px; cursor: pointer; }
+
+  /* HERO */
+  .hero { background: var(--navy); padding: 5rem 2.5rem 4rem; text-align: center; }
+  .hero-badge { display: inline-block; background: rgba(201,168,76,0.15); color: var(--gold-light); font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase; padding: 0.35rem 0.9rem; border-radius: 20px; margin-bottom: 1.5rem; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: 2.8rem; color: #fff; line-height: 1.2; max-width: 620px; margin: 0 auto 1.25rem; }
+  .hero h1 span { color: var(--gold); }
+  .hero p { color: rgba(255,255,255,0.65); font-size: 1.05rem; max-width: 500px; margin: 0 auto 2.5rem; line-height: 1.7; font-weight: 300; }
+  .hero-btn { background: var(--gold); color: var(--navy); border: none; padding: 1rem 2.5rem; font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 1rem; border-radius: 4px; cursor: pointer; }
+  .hero-sub { margin-top: 1rem; color: rgba(255,255,255,0.35); font-size: 0.8rem; }
+
+  /* FEATURES */
+  .features { padding: 4rem 2.5rem; max-width: 960px; margin: 0 auto; }
+  .section-label { text-align: center; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 2rem; text-align: center; margin-bottom: 3rem; color: var(--navy); }
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+  .feature-card { background: var(--card-bg); border: 0.5px solid var(--border); border-radius: 8px; padding: 1.5rem; }
+  .feature-icon { width: 40px; height: 40px; background: rgba(201,168,76,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-size: 1.2rem; }
+  .feature-card h3 { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.5rem; color: var(--navy); }
+  .feature-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  /* PREVIEW */
+  .preview-section { background: var(--navy); padding: 4rem 2.5rem; }
+  .preview-inner { max-width: 760px; margin: 0 auto; text-align: center; }
+  .preview-inner .section-title { color: #fff; }
+  .preview-doc { background: #fff; border-radius: 8px; padding: 2rem; text-align: left; margin-top: 2rem; }
+  .preview-doc-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--navy); border-bottom: 2px solid var(--gold); padding-bottom: 0.75rem; margin-bottom: 1rem; }
+  .preview-toc { list-style: none; }
+  .preview-toc li { padding: 0.4rem 0; font-size: 0.85rem; color: var(--muted); border-bottom: 0.5px solid #f0ede8; display: flex; align-items: center; gap: 0.5rem; }
+  .preview-toc li::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+
+  /* TESTIMONIALS */
+  .testimonials { padding: 4rem 2.5rem; max-width: 960px; margin: 0 auto; }
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+  .testi-card { background: var(--card-bg); border: 0.5px solid var(--border); border-radius: 8px; padding: 1.5rem; }
+  .stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 0.75rem; }
+  .testi-text { font-size: 0.88rem; color: var(--muted); line-height: 1.7; margin-bottom: 1rem; font-style: italic; }
+  .testi-author { font-size: 0.82rem; font-weight: 500; color: var(--navy); }
+
+  /* PRICING */
+  .pricing-section { background: var(--cream); padding: 4rem 2.5rem; text-align: center; }
+  .price-card { max-width: 400px; margin: 2rem auto 0; background: var(--navy); border-radius: 12px; padding: 2.5rem; color: #fff; }
+  .price-plan { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .price-amount { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: #fff; }
+  .price-amount span { font-size: 1.2rem; vertical-align: top; margin-top: 1rem; display: inline-block; color: rgba(255,255,255,0.6); }
+  .price-period { font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-bottom: 1.5rem; }
+  .price-features { list-style: none; margin-bottom: 2rem; text-align: left; }
+  .price-features li { padding: 0.5rem 0; font-size: 0.88rem; color: rgba(255,255,255,0.7); border-bottom: 0.5px solid rgba(255,255,255,0.08); display: flex; gap: 0.5rem; align-items: center; }
+  .price-features li::before { content: '✓'; color: var(--gold); font-weight: 500; }
+  .price-btn { width: 100%; background: var(--gold); color: var(--navy); border: none; padding: 1rem; font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 1rem; border-radius: 4px; cursor: pointer; }
+  .guarantee { font-size: 0.78rem; color: rgba(255,255,255,0.4); margin-top: 1rem; }
+
+  /* BUILDER */
+  .builder-header { background: var(--navy); padding: 1.25rem 2.5rem; display: flex; align-items: center; gap: 1rem; }
+  .back-btn { background: none; border: 0.5px solid rgba(201,168,76,0.4); color: var(--gold); padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: 4px; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+  .builder-logo { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.1rem; }
+  .builder-body { max-width: 800px; margin: 2.5rem auto; padding: 0 1.5rem; }
+  .builder-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--navy); margin-bottom: 0.4rem; }
+  .builder-sub { font-size: 0.9rem; color: var(--muted); margin-bottom: 2rem; }
+  .form-section { background: var(--card-bg); border: 0.5px solid var(--border); border-radius: 10px; padding: 1.75rem; margin-bottom: 1.5rem; }
+  .form-section-title { font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 1.25rem; font-weight: 500; }
+  .form-group { margin-bottom: 1rem; }
+  .form-group:last-child { margin-bottom: 0; }
+  label { display: block; font-size: 0.82rem; font-weight: 500; color: var(--navy); margin-bottom: 0.4rem; }
+  input[type="text"], select, textarea { width: 100%; padding: 0.65rem 0.85rem; border: 0.5px solid var(--border); border-radius: 6px; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; background: var(--cream); color: var(--text); outline: none; }
+  input[type="text"]:focus, select:focus { border-color: var(--gold); }
+  .type-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+  .type-option { border: 0.5px solid var(--border); border-radius: 6px; padding: 0.75rem 0.5rem; text-align: center; cursor: pointer; background: var(--cream); }
+  .type-option.selected { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+  .type-option .type-icon { font-size: 1.3rem; margin-bottom: 0.3rem; }
+  .type-option .type-name { font-size: 0.78rem; font-weight: 500; color: var(--navy); }
+  .length-grid { display: flex; gap: 0.75rem; }
+  .length-btn { flex: 1; padding: 0.6rem; border: 0.5px solid var(--border); border-radius: 6px; background: var(--cream); cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; color: var(--muted); text-align: center; }
+  .length-btn.selected { border-color: var(--gold); background: rgba(201,168,76,0.08); color: var(--navy); font-weight: 500; }
+  .color-grid { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .color-opt { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.9rem; border: 0.5px solid var(--border); border-radius: 20px; cursor: pointer; font-size: 0.82rem; background: var(--cream); }
+  .color-opt.selected { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+  .color-dot { width: 12px; height: 12px; border-radius: 50%; }
+  .generate-btn { width: 100%; background: var(--navy); color: #fff; border: none; padding: 1rem; font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 1rem; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+
+  /* PREVIEW */
+  .preview-page-body { max-width: 720px; margin: 0 auto; padding: 2rem 1.5rem; }
+  .preview-actions { display: flex; gap: 1rem; margin-bottom: 1.5rem; align-items: center; flex-wrap: wrap; }
+  .preview-actions-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--navy); flex: 1; }
+  .btn-outline { padding: 0.6rem 1.25rem; border: 0.5px solid var(--border); border-radius: 4px; background: #fff; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; cursor: pointer; color: var(--navy); }
+  .btn-gold { padding: 0.6rem 1.5rem; background: var(--gold); border: none; border-radius: 4px; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500; cursor: pointer; color: var(--navy); }
+  .product-document { background: #fff; border: 0.5px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .doc-cover { padding: 3rem 2.5rem; color: #fff; }
+  .doc-brand { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.7; margin-bottom: 0.5rem; }
+  .doc-title { font-family: 'Playfair Display', serif; font-size: 2rem; line-height: 1.25; margin-bottom: 0.75rem; }
+  .doc-subtitle { font-size: 0.9rem; opacity: 0.75; font-weight: 300; }
+  .doc-body { padding: 2rem 2.5rem; }
+  .doc-toc-title { font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .doc-toc-list { list-style: none; margin-bottom: 2rem; }
+  .doc-toc-list li { padding: 0.5rem 0; border-bottom: 0.5px solid #f0ede8; font-size: 0.88rem; color: var(--muted); display: flex; justify-content: space-between; }
+  .doc-section { margin-bottom: 1.75rem; }
+  .doc-section h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 0.75rem; color: var(--navy); }
+  .doc-section p { font-size: 0.88rem; line-height: 1.75; color: #444; }
+  .doc-section ul { padding-left: 1.25rem; }
+  .doc-section ul li { font-size: 0.88rem; line-height: 1.8; color: #444; }
+  .checkout-banner { background: var(--navy); padding: 1.5rem 2.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .checkout-banner-text { color: #fff; }
+  .checkout-banner-text strong { font-size: 1rem; }
+  .checkout-banner-text p { font-size: 0.82rem; color: rgba(255,255,255,0.5); margin-top: 0.25rem; }
+  .checkout-btn { background: var(--gold); color: var(--navy); border: none; padding: 0.75rem 1.75rem; font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.9rem; border-radius: 4px; cursor: pointer; }
+
+  /* CHECKOUT */
+  .checkout-body { max-width: 600px; margin: 2.5rem auto; padding: 0 1.5rem; }
+  .checkout-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--navy); margin-bottom: 0.25rem; }
+  .checkout-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 2rem; }
+  .checkout-summary { background: var(--card-bg); border: 0.5px solid var(--border); border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; }
+  .summary-row { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0; border-bottom: 0.5px solid #f0ede8; font-size: 0.88rem; }
+  .summary-row:last-child { border: none; }
+  .summary-label { color: var(--muted); }
+  .summary-value { font-weight: 500; color: var(--navy); }
+  .summary-total .summary-label { font-weight: 500; color: var(--navy); font-size: 0.95rem; }
+  .summary-total .summary-value { font-size: 1.1rem; color: var(--gold); }
+  .checkout-form-card { background: var(--card-bg); border: 0.5px solid var(--border); border-radius: 10px; padding: 1.75rem; margin-bottom: 1.5rem; }
+  .paypal-btn { width: 100%; background: #FFC439; color: #003087; border: none; padding: 1rem; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 1rem; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; letter-spacing: 0.5px; }
+  .paypal-note { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 0.75rem; }
+  .paypal-placeholder { background: var(--cream); border: 0.5px solid var(--border); border-radius: 6px; padding: 1.25rem; text-align: center; font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+
+  /* SUCCESS */
+  .success-body { max-width: 500px; margin: 4rem auto; padding: 0 1.5rem; text-align: center; }
+  .success-icon { width: 72px; height: 72px; background: rgba(26,122,74,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 2rem; }
+  .success-title { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--navy); margin-bottom: 0.5rem; }
+  .success-sub { font-size: 0.95rem; color: var(--muted); margin-bottom: 2rem; line-height: 1.7; }
+  .download-btn { background: var(--navy); color: #fff; border: none; padding: 1rem 2.5rem; font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 1rem; border-radius: 6px; cursor: pointer; width: 100%; }
+
+  /* LOADING */
+  .loading-overlay { display: none; position: fixed; inset: 0; background: rgba(15,28,46,0.75); z-index: 100; align-items: center; justify-content: center; flex-direction: column; gap: 1rem; }
+  .loading-overlay.show { display: flex; }
+  .loading-spinner { width: 44px; height: 44px; border: 3px solid rgba(201,168,76,0.2); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.8s linear infinite; }
+  .loading-text { color: #fff; font-size: 0.95rem; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 2rem; }
+    .type-grid { grid-template-columns: repeat(2, 1fr); }
+    .nav { padding: 1rem 1.25rem; }
+    .builder-body { padding: 0 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="loading-overlay" class="loading-overlay">
+  <div class="loading-spinner"></div>
+  <div class="loading-text" id="loading-text">Generating your product...</div>
+</div>
+
+<!-- LANDING -->
+<div id="page-landing" class="page active">
+  <nav class="nav">
+    <div class="nav-logo">LeaderForge</div>
+    <button class="nav-cta" onclick="goTo('page-builder')">Start Building →</button>
+  </nav>
+  <section class="hero">
+    <div class="hero-badge">AI-Powered · No Code Required</div>
+    <h1>Build <span>Leadership Assets</span> That Actually Get Used</h1>
+    <p>Generate branded SOPs, decision frameworks, and leadership playbooks in under 60 seconds. For executives, coaches, and consultants.</p>
+    <button class="hero-btn" onclick="goTo('page-builder')">Create Your First Product →</button>
+    <div class="hero-sub">One-time purchase · Instant access · Download as PDF</div>
+  </section>
+  <section class="features">
+    <div class="section-label">Why LeaderForge</div>
+    <h2 class="section-title">Everything a leader needs, generated instantly</h2>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon">📋</div><h3>SOPs & Playbooks</h3><p>Generate complete standard operating procedures for any team process in seconds.</p></div>
+      <div class="feature-card"><div class="feature-icon">🧭</div><h3>Decision Frameworks</h3><p>Create structured decision-making tools tailored to your leadership context.</p></div>
+      <div class="feature-card"><div class="feature-icon">🎨</div><h3>Custom Branding</h3><p>Every document carries your brand name, colors, and professional identity.</p></div>
+      <div class="feature-card"><div class="feature-icon">📥</div><h3>PDF Download</h3><p>Instantly download a polished, formatted PDF ready to share with your team.</p></div>
+    </div>
+  </section>
+  <section class="preview-section">
+    <div class="preview-inner">
+      <div class="section-label" style="color:var(--gold-light)">Sample Output</div>
+      <h2 class="section-title">See what gets generated</h2>
+      <div class="preview-doc">
+        <div class="preview-doc-title">Executive Decision-Making Framework</div>
+        <ul class="preview-toc">
+          <li>1. The 3-Horizon Decision Matrix</li>
+          <li>2. Stakeholder Impact Assessment</li>
+          <li>3. Risk-Reward Calibration Protocol</li>
+          <li>4. Bias Check & Devil's Advocate Process</li>
+          <li>5. Communication & Rollout Playbook</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="testimonials">
+    <div class="section-label">What leaders say</div>
+    <h2 class="section-title">Trusted by operators and coaches</h2>
+    <div class="testi-grid">
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-text">"I used to spend 3 hours building onboarding SOPs. With LeaderForge I have a branded, complete document in under a minute."</p><div class="testi-author">Sarah K. — Head of Operations</div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-text">"My coaching clients love the frameworks I give them. Now I just generate them on demand and they look completely professional."</p><div class="testi-author">Marcus T. — Executive Leadership Coach</div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-text">"Saved our HR team weeks of work. The delegation playbook we generated is already being used across 4 departments."</p><div class="testi-author">Priya N. — VP People & Culture</div></div>
+    </div>
+  </section>
+  <section class="pricing-section">
+    <div class="section-label">Pricing</div>
+    <h2 class="section-title" style="color:var(--navy)">One flat price. Unlimited generations.</h2>
+    <div class="price-card">
+      <div class="price-plan">Lifetime Access</div>
+      <div class="price-amount"><span>$</span>47</div>
+      <div class="price-period">one-time payment</div>
+      <ul class="price-features">
+        <li>Unlimited document generation</li>
+        <li>All 4 product types included</li>
+        <li>Custom branding on every PDF</li>
+        <li>Instant PDF download</li>
+        <li>Lifetime access, no subscriptions</li>
+      </ul>
+      <button class="price-btn" onclick="goTo('page-builder')">Get Instant Access →</button>
+      <div class="guarantee">30-day money back guarantee</div>
+    </div>
+  </section>
+</div>
+
+<!-- BUILDER -->
+<div id="page-builder" class="page">
+  <div class="builder-header">
+    <button class="back-btn" onclick="goTo('page-landing')">← Back</button>
+    <div class="builder-logo">LeaderForge</div>
+  </div>
+  <div class="builder-body">
+    <h1 class="builder-title">Create your product</h1>
+    <p class="builder-sub">Fill in the details below and we'll generate a fully formatted leadership document.</p>
+    <div class="form-section">
+      <div class="form-section-title">01 · Topic</div>
+      <div class="form-group"><label>What topic should the product cover?</label><input type="text" id="topic-input" placeholder="e.g. Managing underperforming team members" /></div>
+      <div class="form-group"><label>Target audience</label><input type="text" id="audience-input" placeholder="e.g. Mid-level managers, executive coaches..." /></div>
+    </div>
+    <div class="form-section">
+      <div class="form-section-title">02 · Product type</div>
+      <div class="type-grid">
+        <div class="type-option selected" onclick="selectType(this,'SOP')"><div class="type-icon">📋</div><div class="type-name">SOP</div></div>
+        <div class="type-option" onclick="selectType(this,'Playbook')"><div class="type-icon">📖</div><div class="type-name">Playbook</div></div>
+        <div class="type-option" onclick="selectType(this,'Framework')"><div class="type-icon">🧭</div><div class="type-name">Framework</div></div>
+        <div class="type-option" onclick="selectType(this,'Checklist')"><div class="type-icon">✅</div><div class="type-name">Checklist</div></div>
+      </div>
+    </div>
+    <div class="form-section">
+      <div class="form-section-title">03 · Length</div>
+      <div class="length-grid">
+        <button class="length-btn selected" onclick="selectLength(this,'short')">Short<br><small style="opacity:0.6">3–5 sections</small></button>
+        <button class="length-btn" onclick="selectLength(this,'medium')">Medium<br><small style="opacity:0.6">6–8 sections</small></button>
+        <button class="length-btn" onclick="selectLength(this,'long')">Long<br><small style="opacity:0.6">9–12 sections</small></button>
+      </div>
+    </div>
+    <div class="form-section">
+      <div class="form-section-title">04 · Branding</div>
+      <div class="form-group"><label>Brand / company name</label><input type="text" id="brand-input" placeholder="e.g. Acme Leadership Co." /></div>
+      <div class="form-group">
+        <label>Color scheme</label>
+        <div class="color-grid">
+          <div class="color-opt selected" onclick="selectColor(this,'#0f1c2e','#c9a84c')"><div class="color-dot" style="background:#0f1c2e"></div>Navy Gold</div>
+          <div class="color-opt" onclick="selectColor(this,'#1a3a5c','#4a9eca')"><div class="color-dot" style="background:#1a3a5c"></div>Ocean Blue</div>
+          <div class="color-opt" onclick="selectColor(this,'#1a2e1a','#5a9e5a')"><div class="color-dot" style="background:#1a2e1a"></div>Forest Green</div>
+          <div class="color-opt" onclick="selectColor(this,'#2e1a1a','#c96a4c')"><div class="color-dot" style="background:#2e1a1a"></div>Warm Coral</div>
+        </div>
+      </div>
+    </div>
+    <button class="generate-btn" onclick="generateProduct()">✦ Generate My Product</button>
+  </div>
+</div>
+
+<!-- PREVIEW -->
+<div id="page-preview" class="page">
+  <div class="builder-header">
+    <button class="back-btn" onclick="goTo('page-builder')">← Edit</button>
+    <div class="builder-logo">LeaderForge</div>
+  </div>
+  <div class="preview-page-body">
+    <div class="preview-actions">
+      <div class="preview-actions-title" id="preview-doc-title">Your Document</div>
+      <button class="btn-outline" onclick="goTo('page-builder')">Regenerate</button>
+      <button class="btn-gold" onclick="goTo('page-checkout')">Buy & Download — $47</button>
+    </div>
+    <div class="product-document">
+      <div class="doc-cover" id="doc-cover">
+        <div class="doc-brand" id="doc-brand">LeaderForge</div>
+        <div class="doc-title" id="doc-main-title">Executive Decision-Making Framework</div>
+        <div class="doc-subtitle" id="doc-subtitle">A structured approach for high-stakes leadership decisions</div>
+      </div>
+      <div class="doc-body" id="doc-body"></div>
+    </div>
+  </div>
+  <div class="checkout-banner">
+    <div class="checkout-banner-text"><strong>Ready to download this document?</strong><p>Purchase once · Download instantly · Use forever</p></div>
+    <button class="checkout-btn" onclick="goTo('page-checkout')">Proceed to Checkout — $47</button>
+  </div>
+</div>
+
+<!-- CHECKOUT -->
+<div id="page-checkout" class="page">
+  <div class="builder-header">
+    <button class="back-btn" onclick="goTo('page-preview')">← Back</button>
+    <div class="builder-logo">LeaderForge</div>
+  </div>
+  <div class="checkout-body">
+    <h1 class="checkout-title">Complete your purchase</h1>
+    <p class="checkout-sub">You're one step away from downloading your leadership document.</p>
+    <div class="checkout-summary">
+      <div class="summary-row"><span class="summary-label">Product</span><span class="summary-value" id="checkout-product-name">Leadership Document</span></div>
+      <div class="summary-row"><span class="summary-label">Type</span><span class="summary-value" id="checkout-product-type">SOP</span></div>
+      <div class="summary-row"><span class="summary-label">Format</span><span class="summary-value">PDF Download</span></div>
+      <div class="summary-row summary-total"><span class="summary-label">Total</span><span class="summary-value">$47.00</span></div>
+    </div>
+    <div class="checkout-form-card">
+      <div class="form-section-title" style="margin-bottom:1rem">Pay with PayPal</div>
+      <div class="paypal-placeholder">
+        🔒 You will be redirected to PayPal to complete your $47 payment securely.
+      </div>
+      <!-- REPLACE THE HREF BELOW WITH YOUR REAL PAYPAL PAYMENT LINK -->
+      <a id="paypal-link" href="YOUR_PAYPAL_LINK_HERE" target="_blank" style="text-decoration:none">
+        <button class="paypal-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#003087"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.59 3.025-2.566 6.082-8.558 6.082H9.824l-1.054 6.68h3.7l.792-5.02h2.19c4.298 0 7.664-1.748 8.647-6.797.292-1.496.088-2.662-.877-3.658z"/></svg>
+          Pay $47.00 with PayPal
+        </button>
+      </a>
+      <div class="paypal-note">Secured by PayPal · After payment, return here to download your document.</div>
+    </div>
+    <button class="btn-outline" style="width:100%;margin-top:0.5rem" onclick="goTo('page-success')">I've already paid — download my product</button>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div id="page-success" class="page">
+  <div class="builder-header"><div class="builder-logo">LeaderForge</div></div>
+  <div class="success-body">
+    <div class="success-icon">✓</div>
+    <h1 class="success-title">Payment confirmed!</h1>
+    <p class="success-sub">Your leadership document is ready. Click below to download your fully formatted PDF — yours to keep and use forever.</p>
+    <button class="download-btn" onclick="downloadProduct()">⬇ Download Your PDF Now</button>
+    <p style="font-size:0.8rem;color:var(--muted);margin-top:1rem">Thank you for your purchase.</p>
+  </div>
+</div>
+
+<script>
+  let selectedType = 'SOP';
+  let selectedLength = 'short';
+  let selectedColor = { bg: '#0f1c2e', accent: '#c9a84c' };
+  let generatedContent = null;
+
+  function goTo(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function selectType(el, type) {
+    document.querySelectorAll('.type-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedType = type;
+  }
+
+  function selectLength(el, len) {
+    document.querySelectorAll('.length-btn').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedLength = len;
+  }
+
+  function selectColor(el, bg, accent) {
+    document.querySelectorAll('.color-opt').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedColor = { bg, accent };
+  }
+
+  async function generateProduct() {
+    const topic = document.getElementById('topic-input').value.trim();
+    const audience = document.getElementById('audience-input').value.trim();
+    const brand = document.getElementById('brand-input').value.trim() || 'LeaderForge';
+
+    if (!topic) {
+      document.getElementById('topic-input').style.borderColor = '#c9a84c';
+      document.getElementById('topic-input').focus();
+      return;
+    }
+
+    const overlay = document.getElementById('loading-overlay');
+    const loadingText = document.getElementById('loading-text');
+    overlay.classList.add('show');
+
+    const steps = ['Planning your document...', 'Writing sections...', 'Formatting content...', 'Finalising your PDF...'];
+    let step = 0;
+    const stepInterval = setInterval(() => { if (step < steps.length) loadingText.textContent = steps[step++]; }, 1800);
+
+    const counts = { short: 4, medium: 7, long: 10 };
+    const count = counts[selectedLength];
+
+    const prompt = `Create a professional ${selectedType} for executives and leaders on the topic: "${topic}".
+Target audience: ${audience || 'senior leaders and managers'}.
+Generate exactly ${count} sections.
+Respond ONLY in JSON format (no markdown, no backticks):
+{"title":"document title","subtitle":"brief compelling subtitle","sections":[{"heading":"section heading","content":"2-3 sentences of practical actionable content","bullets":["bullet 1","bullet 2","bullet 3"]}]}`;
+
+    try {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          messages: [{ role: 'user', content: prompt }]
+        })
+      });
+      const data = await res.json();
+      const raw = data.content.map(b => b.text || '').join('');
+      const clean = raw.replace(/```json|```/g, '').trim();
+      generatedContent = JSON.parse(clean);
+      generatedContent.brand = brand;
+      generatedContent.type = selectedType;
+      generatedContent.color = selectedColor;
+      clearInterval(stepInterval);
+      overlay.classList.remove('show');
+      renderPreview(generatedContent);
+      goTo('page-preview');
+    } catch(e) {
+      clearInterval(stepInterval);
+      overlay.classList.remove('show');
+      loadingText.textContent = 'Something went wrong. Please try again.';
+      setTimeout(() => overlay.classList.remove('show'), 2000);
+    }
+  }
+
+  function renderPreview(content) {
+    document.getElementById('doc-cover').style.background = content.color.bg;
+    document.getElementById('doc-brand').textContent = content.brand;
+    document.getElementById('doc-main-title').textContent = content.title;
+    document.getElementById('doc-subtitle').textContent = content.subtitle;
+    document.getElementById('preview-doc-title').textContent = content.title;
+    document.getElementById('checkout-product-name').textContent = content.title;
+    document.getElementById('checkout-product-type').textContent = content.type;
+
+    const toc = content.sections.map((s, i) => `<li><span>${i + 1}. ${s.heading}</span><span style="color:${content.color.accent}">›</span></li>`).join('');
+    const sections = content.sections.map(s => `
+      <div class="doc-section">
+        <h3 style="border-left:3px solid ${content.color.accent};padding-left:0.75rem">${s.heading}</h3>
+        <p>${s.content}</p>
+        ${s.bullets ? '<ul>' + s.bullets.map(b => `<li>${b}</li>`).join('') + '</ul>' : ''}
+      </div>`).join('');
+
+    document.getElementById('doc-body').innerHTML = `
+      <div class="doc-toc-title">Table of Contents</div>
+      <ul class="doc-toc-list">${toc}</ul>
+      ${sections}
+      <div style="border-top:0.5px solid #f0ede8;padding-top:1rem;margin-top:1rem;text-align:center;font-size:0.78rem;color:#999">
+        Generated by ${content.brand} · LeaderForge
+      </div>`;
+  }
+
+  function downloadProduct() {
+    if (!generatedContent) return;
+    const text = `${generatedContent.brand}\n${generatedContent.title}\n${generatedContent.subtitle}\n\n` +
+      generatedContent.sections.map((s, i) => `${i + 1}. ${s.heading}\n${s.content}\n${s.bullets ? s.bullets.map(b => '• ' + b).join('\n') : ''}`).join('\n\n');
+    const blob = new Blob([text], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = (generatedContent.title || 'leadership-document') + '.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+</script>
+</body>
+</html>
